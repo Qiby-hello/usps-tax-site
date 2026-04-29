@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This is the Tax Helper for USPS</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #2c2f33;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background-color: #5865F2;
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .button {
+            background-color: #5865F2;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .button:hover {
+            background-color: #4752C4;
+        }
+
+        .section {
+            margin-top: 40px;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: none;
+            width: 200px;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #23272A;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>This is the Tax Helper for USPS</h1>
+    <p>Tax Calculator System</p>
+</header>
+
+<div class="container">
+
+    <div class="section">
+        <h2>Tax Calculator</h2>
+
+        <p>Income:</p>
+        <input type="number" id="income" placeholder="Enter income">
+
+        <p>Tax Rate (%):</p>
+        <input type="number" id="taxRate" placeholder="Enter tax rate">
+
+        <p>Deductions:</p>
+        <input type="number" id="deductions" placeholder="Enter deductions">
+
+        <p>Tax Credits / Breaks:</p>
+        <input type="number" id="credits" placeholder="Enter credits">
+
+        <p>Marital Status:</p>
+        <select id="married">
+            <option value="single">Single</option>
+            <option value="married">Married</option>
+        </select>
+
+        <br><br>
+        <button class="button" onclick="calculateTax()">Calculate</button>
+
+        <h3 id="result"></h3>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 USPS Tax System (RP Server)</p>
+</footer>
+
+<script>
+function calculateTax() {
+    let income = parseFloat(document.getElementById("income").value) || 0;
+    let taxRate = parseFloat(document.getElementById("taxRate").value) || 0;
+    let deductions = parseFloat(document.getElementById("deductions").value) || 0;
+    let credits = parseFloat(document.getElementById("credits").value) || 0;
+    let married = document.getElementById("married").value;
+
+    let adjustedIncome = income;
+
+    if (married === "married") {
+        adjustedIncome = income * 0.9; // RP bonus for married users
+    }
+
+    let taxableIncome = adjustedIncome - deductions;
+    if (taxableIncome < 0) taxableIncome = 0;
+
+    let tax = taxableIncome * (taxRate / 100);
+
+    tax = tax - credits;
+    if (tax < 0) tax = 0;
+
+    let takeHome = adjustedIncome - tax;
+
+    document.getElementById("result").innerText =
+        "Tax Owed: $" + tax.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+        " | Take Home: $" + takeHome.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+        " | Taxable Income: $" + taxableIncome.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+</script>
+
+</body>
+</html>
